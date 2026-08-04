@@ -6,9 +6,11 @@ from app.services.vector_service import VectorService
 
 @asynccontextmanager
 async def lifespan(app):
+
     print("Application Starting...")
 
     embedding_service = EmbeddingService()
+
     vector_service = VectorService()
 
     vector_service.check_connection()

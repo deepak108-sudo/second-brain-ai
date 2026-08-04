@@ -1,5 +1,12 @@
-from fastapi import APIRouter, HTTPException, Request, UploadFile
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    HTTPException,
+    UploadFile,
+)
 
+from app.dependencies import get_document_service
 from app.services.document_service import DocumentService
 
 router = APIRouter()
@@ -7,8 +14,10 @@ router = APIRouter()
 
 @router.post("/documents/upload")
 async def upload_document(
-    request: Request,
-    file: UploadFile,
+    file: UploadFile = File(...),
+    document_service: DocumentService = Depends(
+        get_document_service,
+    ),
 ):
 
     if file.content_type != "application/pdf":
@@ -16,10 +25,5 @@ async def upload_document(
             status_code=400,
             detail="Only PDF files are allowed.",
         )
-
-    document_service = DocumentService(
-        embedding_service=request.app.state.embedding_service,
-        vector_service=request.app.state.vector_service,
-    )
 
     return await document_service.upload_document(file)

@@ -2,9 +2,9 @@ import uuid
 
 from fastapi import UploadFile
 
+from app.services.chunk_service import ChunkService
 from app.services.pdf_service import PDFService
 from app.services.text_cleaner import TextCleaner
-from app.services.chunk_service import ChunkService
 
 
 class DocumentService:
@@ -15,8 +15,8 @@ class DocumentService:
         vector_service,
     ):
         self.pdf_service = PDFService()
-        self.text_cleaner = TextCleaner()
         self.chunk_service = ChunkService()
+        self.text_cleaner = TextCleaner()
 
         self.embedding_service = embedding_service
         self.vector_service = vector_service
@@ -59,5 +59,6 @@ class DocumentService:
             "filename": file.filename,
             "pages": result["pages"],
             "total_chunks": len(chunks),
+            "total_embeddings": len(embeddings),
             "embedding_dimension": len(embeddings[0]),
         }
