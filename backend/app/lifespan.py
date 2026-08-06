@@ -1,13 +1,25 @@
+import logging
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
 
 from app.services.embedding_service import EmbeddingService
 from app.services.vector_service import VectorService
 
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
-async def lifespan(app):
+async def lifespan(
+    app: FastAPI,
+) -> AsyncIterator[None]:
+    """
+    Initialize application-wide services during startup
+    and perform cleanup during shutdown.
+    """
 
-    print("Application Starting...")
+    logger.info("Application starting.")
 
     embedding_service = EmbeddingService()
 
@@ -19,8 +31,9 @@ async def lifespan(app):
     app.state.embedding_service = embedding_service
     app.state.vector_service = vector_service
 
-    print("Application Ready")
+    logger.info("Application ready.")
 
-    yield
-
-    print("Application Shutting Down...")
+    try:
+        yield
+    finally:
+        logger.info("Application shutting down.")

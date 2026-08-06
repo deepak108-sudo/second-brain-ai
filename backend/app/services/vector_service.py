@@ -1,3 +1,4 @@
+import logging
 import uuid
 
 from qdrant_client import QdrantClient
@@ -9,30 +10,65 @@ from qdrant_client.models import (
 
 from app.config.settings import settings
 
+logger = logging.getLogger(__name__)
+
 
 class VectorService:
-    def __init__(self):
+    """
+    Handles all interactions with the Qdrant vector database.
+    """
+
+    def __init__(self) -> None:
         self.client = QdrantClient(
             host=settings.qdrant_host,
             port=settings.qdrant_port,
         )
 
-    def check_connection(self):
+    def check_connection(self) -> None:
+        """
+        Verify connectivity with the Qdrant server during application startup.
+        """
+
+        self.client.get_collections()
+
+        logger.info(
+            "Connected to Qdrant at %s:%s.",
+            settings.qdrant_host,
+            settings.qdrant_port,
+        )
+
+    def is_healthy(self) -> bool:
+        """
+        Check whether the Qdrant server is reachable.
+
+        Used by the health endpoint.
+        """
+
+        try:
+            self.client.get_collections()
+            return True
+
+        except Exception:
+            logger.exception("Qdrant health check failed.")
+            return False
+
+    def create_collection(self) -> None:
+        """
+        Create the collection if it does not already exist.
+        """
+
         collections = self.client.get_collections()
 
-        print("✅ Connected to Qdrant")
-        print(collections)
-
-    def create_collection(self):
-        collections = self.client.get_collections()
-
-        collection_names = [
+        collection_names = {
             collection.name
             for collection in collections.collections
-        ]
+        }
 
         if settings.qdrant_collection in collection_names:
-            print("✅ Collection already exists")
+            logger.info(
+                "Collection '%s' already exists.",
+                settings.qdrant_collection,
+            )
             return
 
         self.client.create_collection(
@@ -43,7 +79,10 @@ class VectorService:
             ),
         )
 
-        print("✅ Collection created")
+        logger.info(
+            "Created collection '%s'.",
+            settings.qdrant_collection,
+        )
 
     def upsert_vectors(
         self,
@@ -51,9 +90,9 @@ class VectorService:
         filename: str,
         chunks: list[str],
         embeddings: list[list[float]],
-    ):
+    ) -> None:
         """
-        Store all chunks of one document in Qdrant.
+        Store document chunks and their embeddings in Qdrant.
         """
 
         if len(chunks) != len(embeddings):
@@ -61,17 +100,16 @@ class VectorService:
                 "Chunks and embeddings count must be equal."
             )
 
-        points = []
+        logger.info(
+            "Uploading %d vectors for '%s'.",
+            len(chunks),
+            filename,
+        )
 
-        for chunk_index, (chunk, embedding) in enumerate(
-            zip(chunks, embeddings)
-        ):
-
-            point = PointStruct(
+        points = [
+            PointStruct(
                 id=str(uuid.uuid4()),
-
                 vector=embedding,
-
                 payload={
                     "document_id": document_id,
                     "filename": filename,
@@ -79,12 +117,17 @@ class VectorService:
                     "text": chunk,
                 },
             )
-
-            points.append(point)
+            for chunk_index, (chunk, embedding) in enumerate(
+                zip(chunks, embeddings)
+            )
+        ]
 
         self.client.upsert(
             collection_name=settings.qdrant_collection,
             points=points,
         )
 
-        print(f"✅ Stored {len(points)} vectors")
+        logger.info(
+            "Successfully stored %d vectors.",
+            len(points),
+        )
