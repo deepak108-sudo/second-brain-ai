@@ -1,24 +1,56 @@
-from typing import List, Dict
+import logging
+from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 class ChunkService:
+    """
+    Splits cleaned text into overlapping chunks while preserving words.
+    """
 
     def chunk_text(
         self,
         text: str,
         chunk_size: int = 500,
         overlap: int = 100,
-    ) -> List[Dict]:
+    ) -> list[dict[str, Any]]:
+        """
+        Split text into overlapping chunks.
+
+        Args:
+            text: Cleaned input text.
+            chunk_size: Maximum number of characters per chunk.
+            overlap: Number of overlapping characters between chunks.
+
+        Returns:
+            A list of chunk dictionaries containing metadata.
+        """
+
+        logger.info(
+            "Starting text chunking (chunk_size=%d, overlap=%d).",
+            chunk_size,
+            overlap,
+        )
 
         if not text:
+            logger.warning("Received empty text for chunking.")
             return []
 
         if chunk_size <= overlap:
-            raise ValueError("chunk_size must be greater than overlap.")
+            logger.error(
+                "Invalid chunk configuration (chunk_size=%d, overlap=%d).",
+                chunk_size,
+                overlap,
+            )
+            raise ValueError(
+                "chunk_size must be greater than overlap."
+            )
 
         text = " ".join(text.split())
 
-        chunks = []
+        chunks: list[dict[str, Any]] = []
+
         start = 0
         chunk_id = 1
         text_length = len(text)
@@ -27,11 +59,10 @@ class ChunkService:
 
             end = min(start + chunk_size, text_length)
 
-            # Try not to break words
             if end < text_length:
                 last_space = text.rfind(" ", start, end)
 
-                if last_space != -1 and last_space > start:
+                if last_space > start:
                     end = last_space
 
             chunk = text[start:end].strip()
@@ -48,11 +79,14 @@ class ChunkService:
 
                 chunk_id += 1
 
-            # Finished processing the document
             if end >= text_length:
                 break
 
-            # Calculate next start position
             start = max(end - overlap, start + 1)
+
+        logger.info(
+            "Chunking completed successfully. Generated %d chunks.",
+            len(chunks),
+        )
 
         return chunks
