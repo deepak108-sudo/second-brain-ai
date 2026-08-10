@@ -1,0 +1,487 @@
+2026-08-07 16:24:12 | INFO     | app.lifespan | Application starting.
+2026-08-07 16:24:12 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 16:24:15 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 16:24:22 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 16:24:23 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 16:24:23 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 16:24:23 | INFO     | app.lifespan | Application ready.
+2026-08-07 16:26:24 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 16:26:24 | INFO     | app.services.pdf_service | Starting PDF extraction.
+2026-08-07 16:26:24 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
+2026-08-07 16:26:24 | INFO     | app.services.document_service | Extracted text from 6 pages.
+2026-08-07 16:26:24 | INFO     | app.services.text_cleaner | Cleaning extracted text.
+2026-08-07 16:26:24 | INFO     | app.services.text_cleaner | Text cleaning completed.
+2026-08-07 16:26:24 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
+2026-08-07 16:26:24 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
+2026-08-07 16:26:24 | INFO     | app.services.document_service | Generated 12 chunks.
+2026-08-07 16:26:25 | INFO     | app.services.embedding_service | Generated 12 embeddings.
+2026-08-07 16:26:25 | INFO     | app.services.vector_service | Uploading 12 vectors for 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 16:26:25 | INFO     | app.services.vector_service | Successfully stored 12 vectors.
+2026-08-07 16:26:25 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
+2026-08-07 16:26:25 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 16:31:36 | INFO     | app.services.search_service | Processing search query: 'What is DIP'
+2026-08-07 16:31:37 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 16:31:37 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 16:31:37 | INFO     | app.services.vector_service | Searching Qdrant (top_k=5).
+2026-08-07 16:31:37 | ERROR    | app.exceptions.handlers | Unhandled exception | POST /search
+Traceback (most recent call last):
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2692, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1773, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2747, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1793, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1272, in handle
+    await app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 156, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 142, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 698, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 350, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\routes\search.py", line 44, in search
+    return await search_service.search(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\search_service.py", line 51, in search
+    self.vector_service.search(
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\vector_service.py", line 150, in search
+    results = self.client.search(
+              ^^^^^^^^^^^^^^^^^^
+AttributeError: 'QdrantClient' object has no attribute 'search'
+2026-08-07 16:34:20 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:22:34 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:22:34 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:22:36 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:22:45 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:22:46 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:22:46 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:22:46 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:24:39 | INFO     | app.services.search_service | Processing search query: 'What id DIP'.
+2026-08-07 18:24:40 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 18:24:40 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 18:24:40 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=5).
+2026-08-07 18:24:40 | ERROR    | app.exceptions.handlers | Unhandled exception | POST /search
+Traceback (most recent call last):
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2692, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1773, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2747, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1793, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1272, in handle
+    await app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 156, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 142, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 698, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 350, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\routes\search.py", line 44, in search
+    return await search_service.search(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\search_service.py", line 56, in search
+    vector_results = self.vector_service.search(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\vector_service.py", line 162, in search
+    document_id=point.payload["document_id"],
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'document_id'
+2026-08-07 18:25:33 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 18:25:33 | INFO     | app.services.pdf_service | Starting PDF extraction.
+2026-08-07 18:25:33 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
+2026-08-07 18:25:33 | INFO     | app.services.document_service | Extracted text from 6 pages.
+2026-08-07 18:25:33 | INFO     | app.services.text_cleaner | Cleaning extracted text.
+2026-08-07 18:25:33 | INFO     | app.services.text_cleaner | Text cleaning completed.
+2026-08-07 18:25:33 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
+2026-08-07 18:25:33 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
+2026-08-07 18:25:33 | INFO     | app.services.document_service | Generated 12 chunks.
+2026-08-07 18:25:34 | INFO     | app.services.embedding_service | Generated 12 embeddings.
+2026-08-07 18:25:34 | INFO     | app.services.vector_service | Uploading 12 vectors for 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 18:25:34 | INFO     | app.services.vector_service | Successfully stored 12 vectors.
+2026-08-07 18:25:34 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
+2026-08-07 18:25:34 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 18:25:56 | INFO     | app.services.search_service | Processing search query: 'What is SOLID?'.
+2026-08-07 18:25:56 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 18:25:56 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 18:25:56 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=5).
+2026-08-07 18:25:56 | ERROR    | app.exceptions.handlers | Unhandled exception | POST /search
+Traceback (most recent call last):
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2692, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1773, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2747, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1793, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1272, in handle
+    await app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 156, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 142, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 698, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 350, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\routes\search.py", line 44, in search
+    return await search_service.search(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\search_service.py", line 56, in search
+    vector_results = self.vector_service.search(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\vector_service.py", line 162, in search
+    document_id=point.payload["document_id"],
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'document_id'
+2026-08-07 18:30:16 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:30:47 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:30:47 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:30:49 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:30:57 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:30:57 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:30:57 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:30:57 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:30:57 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:31:16 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:31:16 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:31:17 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:31:26 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:31:26 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:31:26 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:31:26 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:31:26 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:31:41 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:31:41 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:31:43 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:31:53 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:31:53 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:31:53 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:31:53 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:31:53 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:32:11 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:32:11 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:32:13 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:32:20 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:32:20 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:32:20 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:32:20 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:33:04 | INFO     | app.services.search_service | Processing search query: 'What is DIP'.
+2026-08-07 18:33:04 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 18:33:04 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 18:33:04 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=5).
+2026-08-07 18:33:04 | ERROR    | app.exceptions.handlers | Unhandled exception | POST /search
+Traceback (most recent call last):
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2692, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1773, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2747, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1793, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1272, in handle
+    await app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 156, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 142, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 698, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 350, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\routes\search.py", line 44, in search
+    return await search_service.search(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\search_service.py", line 56, in search
+    vector_results = self.vector_service.search(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\vector_service.py", line 165, in search
+    document_id=point.payload["document_id"],
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'document_id'
+2026-08-07 18:35:11 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:35:41 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:35:41 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:35:43 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:35:51 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:35:52 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:35:52 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:35:52 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:35:52 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:36:16 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:36:16 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:36:18 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:36:26 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:36:27 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:36:27 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:36:27 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:39:03 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:45:37 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:45:37 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:45:38 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:45:46 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:47:17 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:47:17 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:47:18 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:47:26 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:49:58 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:49:58 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:49:59 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:50:07 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:50:07 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:50:07 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:50:07 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:50:36 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 18:50:36 | INFO     | app.services.pdf_service | Starting PDF extraction.
+2026-08-07 18:50:36 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
+2026-08-07 18:50:36 | INFO     | app.services.document_service | Extracted text from 6 pages.
+2026-08-07 18:50:36 | INFO     | app.services.text_cleaner | Cleaning extracted text.
+2026-08-07 18:50:36 | INFO     | app.services.text_cleaner | Text cleaning completed.
+2026-08-07 18:50:36 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
+2026-08-07 18:50:36 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
+2026-08-07 18:50:36 | INFO     | app.services.document_service | Generated 12 chunks.
+2026-08-07 18:50:38 | INFO     | app.services.embedding_service | Generated 12 embeddings.
+2026-08-07 18:50:38 | INFO     | app.services.vector_service | Uploading 12 vectors for 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 18:50:38 | INFO     | app.services.vector_service | Successfully stored 12 vectors.
+2026-08-07 18:50:38 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
+2026-08-07 18:50:38 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 18:51:07 | INFO     | app.services.search_service | Processing search query: 'Explain SOLID Principles'.
+2026-08-07 18:51:08 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 18:51:08 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 18:51:08 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 18:51:08 | ERROR    | app.exceptions.handlers | Unhandled exception | POST /search
+Traceback (most recent call last):
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2692, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1773, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 2747, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1793, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 1272, in handle
+    await app(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 156, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 142, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 698, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\.venv\Lib\site-packages\fastapi\routing.py", line 350, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\routes\search.py", line 44, in search
+    return await search_service.search(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\search_service.py", line 56, in search
+    vector_results = self.vector_service.search(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\deepa\Downloads\second-brain-ai\backend\app\services\vector_service.py", line 154, in search
+    print(response.points[0].payload)
+          ^^^^^^^^
+UnboundLocalError: cannot access local variable 'response' where it is not associated with a value
+2026-08-07 18:59:02 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:59:17 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:59:17 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:59:18 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:59:26 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:59:27 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:59:27 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:59:27 | INFO     | app.lifespan | Application ready.
+2026-08-07 18:59:27 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 18:59:36 | INFO     | app.lifespan | Application starting.
+2026-08-07 18:59:36 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 18:59:36 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 18:59:44 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 18:59:44 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 18:59:44 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 18:59:44 | INFO     | app.lifespan | Application ready.
+2026-08-07 19:00:34 | INFO     | app.services.search_service | Processing search query: 'Explain SOLID Principles'.
+2026-08-07 19:00:35 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:00:35 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:00:35 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 19:00:35 | INFO     | app.services.vector_service | Retrieved 2/2 matching chunks.
+2026-08-07 19:00:35 | INFO     | app.services.search_service | Filtered 0/2 results (threshold=0.75).
+2026-08-07 19:00:35 | INFO     | app.services.search_service | Semantic search completed in 452.56 ms. Returned 0 results.
+2026-08-07 19:00:59 | INFO     | app.services.search_service | Processing search query: 'Explain DIP'.
+2026-08-07 19:00:59 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:00:59 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:00:59 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 19:00:59 | INFO     | app.services.vector_service | Retrieved 2/2 matching chunks.
+2026-08-07 19:00:59 | INFO     | app.services.search_service | Filtered 0/2 results (threshold=0.75).
+2026-08-07 19:00:59 | INFO     | app.services.search_service | Semantic search completed in 121.74 ms. Returned 0 results.
+2026-08-07 19:01:17 | INFO     | app.services.search_service | Processing search query: 'DIP'.
+2026-08-07 19:01:17 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:01:17 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:01:17 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 19:01:17 | INFO     | app.services.vector_service | Retrieved 2/2 matching chunks.
+2026-08-07 19:01:17 | INFO     | app.services.search_service | Filtered 0/2 results (threshold=0.75).
+2026-08-07 19:01:17 | INFO     | app.services.search_service | Semantic search completed in 86.12 ms. Returned 0 results.
+2026-08-07 19:01:44 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 19:01:44 | INFO     | app.services.pdf_service | Starting PDF extraction.
+2026-08-07 19:01:44 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
+2026-08-07 19:01:44 | INFO     | app.services.document_service | Extracted text from 6 pages.
+2026-08-07 19:01:44 | INFO     | app.services.text_cleaner | Cleaning extracted text.
+2026-08-07 19:01:44 | INFO     | app.services.text_cleaner | Text cleaning completed.
+2026-08-07 19:01:44 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
+2026-08-07 19:01:44 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
+2026-08-07 19:01:44 | INFO     | app.services.document_service | Generated 12 chunks.
+2026-08-07 19:01:45 | INFO     | app.services.embedding_service | Generated 12 embeddings.
+2026-08-07 19:01:45 | INFO     | app.services.vector_service | Uploading 12 vectors for 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 19:01:45 | INFO     | app.services.vector_service | Successfully stored 12 vectors.
+2026-08-07 19:01:45 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
+2026-08-07 19:01:45 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-07 19:01:59 | INFO     | app.services.search_service | Processing search query: 'DIP'.
+2026-08-07 19:01:59 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:01:59 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:01:59 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 19:01:59 | INFO     | app.services.vector_service | Retrieved 2/2 matching chunks.
+2026-08-07 19:01:59 | INFO     | app.services.search_service | Filtered 0/2 results (threshold=0.75).
+2026-08-07 19:01:59 | INFO     | app.services.search_service | Semantic search completed in 82.04 ms. Returned 0 results.
+2026-08-07 19:02:17 | INFO     | app.services.search_service | Processing search query: 'Explain SOLID Principles'.
+2026-08-07 19:02:17 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:02:17 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:02:17 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=1).
+2026-08-07 19:02:17 | INFO     | app.services.vector_service | Retrieved 1/1 matching chunks.
+2026-08-07 19:02:17 | INFO     | app.services.search_service | Filtered 0/1 results (threshold=0.75).
+2026-08-07 19:02:17 | INFO     | app.services.search_service | Semantic search completed in 112.89 ms. Returned 0 results.
+2026-08-07 19:02:35 | INFO     | app.services.search_service | Processing search query: 'DIP'.
+2026-08-07 19:02:35 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:02:35 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:02:35 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 19:02:35 | INFO     | app.services.vector_service | Retrieved 2/2 matching chunks.
+2026-08-07 19:02:35 | INFO     | app.services.search_service | Filtered 0/2 results (threshold=0.75).
+2026-08-07 19:02:35 | INFO     | app.services.search_service | Semantic search completed in 127.07 ms. Returned 0 results.
+2026-08-07 19:03:38 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 19:03:54 | INFO     | app.lifespan | Application starting.
+2026-08-07 19:03:54 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 19:03:56 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 19:04:05 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 19:04:06 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 19:04:06 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 19:04:06 | INFO     | app.lifespan | Application ready.
+2026-08-07 19:04:43 | INFO     | app.services.search_service | Processing search query: 'DIP'.
+2026-08-07 19:04:43 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:04:43 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:04:43 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 19:04:43 | INFO     | app.services.vector_service | Retrieved 2/2 matching chunks.
+2026-08-07 19:04:43 | INFO     | app.services.search_service | Filtered 0/2 results (threshold=0.95).
+2026-08-07 19:04:43 | INFO     | app.services.search_service | Semantic search completed in 123.16 ms. Returned 0 results.
+2026-08-07 19:05:08 | INFO     | app.lifespan | Application shutting down.
+2026-08-07 19:05:22 | INFO     | app.lifespan | Application starting.
+2026-08-07 19:05:22 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-07 19:05:23 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-07 19:05:30 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-07 19:05:31 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-07 19:05:31 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-07 19:05:31 | INFO     | app.lifespan | Application ready.
+2026-08-07 19:06:15 | INFO     | app.services.search_service | Processing search query: 'DIP'.
+2026-08-07 19:06:15 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-07 19:06:15 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-07 19:06:15 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=2).
+2026-08-07 19:06:16 | INFO     | app.services.vector_service | Retrieved 2/2 matching chunks.
+2026-08-07 19:06:16 | INFO     | app.services.search_service | Filtered 2/2 results (threshold=0.25).
+2026-08-07 19:06:16 | INFO     | app.services.search_service | Semantic search completed in 130.35 ms. Returned 2 results.

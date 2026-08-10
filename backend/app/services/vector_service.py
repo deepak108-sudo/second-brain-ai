@@ -9,6 +9,7 @@ from qdrant_client.models import (
 )
 
 from app.config.settings import settings
+from app.schemas.vector import VectorSearchResult
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +27,7 @@ class VectorService:
 
     def check_connection(self) -> None:
         """
-        Verify connectivity with the Qdrant server during application startup.
+        Verify connectivity with Qdrant.
         """
 
         self.client.get_collections()
@@ -39,8 +40,6 @@ class VectorService:
 
     def is_healthy(self) -> bool:
         """
-        Check whether the Qdrant server is reachable.
-
         Used by the health endpoint.
         """
 
@@ -49,7 +48,9 @@ class VectorService:
             return True
 
         except Exception:
-            logger.exception("Qdrant health check failed.")
+            logger.exception(
+                "Qdrant health check failed."
+            )
             return False
 
     def create_collection(self) -> None:
@@ -65,10 +66,12 @@ class VectorService:
         }
 
         if settings.qdrant_collection in collection_names:
+
             logger.info(
                 "Collection '%s' already exists.",
                 settings.qdrant_collection,
             )
+
             return
 
         self.client.create_collection(
@@ -92,12 +95,12 @@ class VectorService:
         embeddings: list[list[float]],
     ) -> None:
         """
-        Store document chunks and their embeddings in Qdrant.
+        Store document chunks and embeddings.
         """
 
         if len(chunks) != len(embeddings):
             raise ValueError(
-                "Chunks and embeddings count must be equal."
+                "Chunks and embeddings count must match."
             )
 
         logger.info(
@@ -131,3 +134,47 @@ class VectorService:
             "Successfully stored %d vectors.",
             len(points),
         )
+
+    def search(
+        self,
+        embedding: list[float],
+        top_k: int,
+    ) -> list[VectorSearchResult]:
+        """
+        Perform semantic vector search.
+        """
+
+        logger.info(
+            "Searching collection '%s' (top_k=%d).",
+            settings.qdrant_collection,
+            top_k,
+        )
+
+
+        response = self.client.query_points(
+            collection_name=settings.qdrant_collection,
+            query=embedding,
+            limit=top_k,
+        )
+        """For testing only"""
+        print(response.points[0].payload)
+
+
+        results = [
+            VectorSearchResult(
+                score=point.score,
+                document_id=point.payload["document_id"],
+                filename=point.payload["filename"],
+                chunk_index=point.payload["chunk_index"],
+                text=point.payload["text"],
+            )
+            for point in response.points
+        ]
+
+        logger.info(
+            "Retrieved %d/%d matching chunks.",
+            len(results),
+            top_k,
+        )
+
+        return results

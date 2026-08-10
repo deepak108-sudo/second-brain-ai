@@ -1,121 +1,32 @@
-2026-08-05 16:09:02 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:09:02 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:09:03 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:09:12 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:09:13 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:09:13 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:09:13 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:11:14 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:11:14 | INFO     | app.services.pdf_service | Starting PDF extraction.
-2026-08-05 16:11:14 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
-2026-08-05 16:11:58 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:12:25 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:12:25 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:12:28 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:12:38 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:12:38 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:12:38 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:12:38 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:14:02 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:14:02 | INFO     | app.services.pdf_service | Starting PDF extraction.
-2026-08-05 16:14:02 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
-2026-08-05 16:17:35 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:18:04 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:18:04 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:18:07 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:18:17 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:18:18 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:18:18 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:18:18 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:20:09 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:20:09 | INFO     | app.services.pdf_service | Starting PDF extraction.
-2026-08-05 16:20:09 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
-2026-08-05 16:20:09 | INFO     | app.services.document_service | Extracted text from 6 pages.
-2026-08-05 16:20:09 | INFO     | app.services.text_cleaner | Cleaning extracted text.
-2026-08-05 16:20:09 | INFO     | app.services.text_cleaner | Text cleaning completed.
-2026-08-05 16:20:09 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
-2026-08-05 16:20:09 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
-2026-08-05 16:20:09 | INFO     | app.services.document_service | Generated 12 chunks.
-2026-08-05 16:20:10 | INFO     | app.services.embedding_service | Generated 12 embeddings.
-2026-08-05 16:20:10 | INFO     | app.services.document_service | Generated 12 embeddings.
-2026-08-05 16:20:10 | INFO     | app.services.vector_service | Uploading 12 vectors for document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:20:10 | INFO     | app.services.vector_service | Successfully stored 12 vectors for document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:20:10 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
-2026-08-05 16:20:10 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:26:48 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:27:21 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:27:21 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:27:22 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:27:32 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:27:32 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:27:32 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:27:32 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:28:02 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:28:35 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:28:35 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:28:38 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:28:47 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:28:48 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:28:48 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:28:48 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:28:48 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:29:08 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:29:08 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:29:09 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:29:19 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:29:20 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:29:20 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:29:20 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:30:59 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:31:19 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:31:19 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:31:21 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:31:30 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:31:31 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:31:31 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:31:31 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:31:31 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:49:31 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:49:31 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:49:32 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:49:42 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:49:43 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:49:43 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:49:43 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:51:14 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:51:14 | INFO     | app.services.pdf_service | Starting PDF extraction.
-2026-08-05 16:51:14 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
-2026-08-05 16:51:14 | INFO     | app.services.document_service | Extracted text from 6 pages.
-2026-08-05 16:51:14 | INFO     | app.services.text_cleaner | Cleaning extracted text.
-2026-08-05 16:51:14 | INFO     | app.services.text_cleaner | Text cleaning completed.
-2026-08-05 16:51:14 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
-2026-08-05 16:51:14 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
-2026-08-05 16:51:14 | INFO     | app.services.document_service | Generated 12 chunks.
-2026-08-05 16:51:16 | INFO     | app.services.embedding_service | Generated 12 embeddings.
-2026-08-05 16:51:16 | INFO     | app.services.document_service | Generated 12 embeddings.
-2026-08-05 16:51:16 | INFO     | app.services.vector_service | Uploading 12 vectors for 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:51:16 | INFO     | app.services.vector_service | Successfully stored 12 vectors.
-2026-08-05 16:51:16 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
-2026-08-05 16:51:16 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:54:43 | INFO     | app.lifespan | Application shutting down.
-2026-08-05 16:55:13 | INFO     | app.lifespan | Application starting.
-2026-08-05 16:55:13 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
-2026-08-05 16:55:16 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-2026-08-05 16:55:24 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
-2026-08-05 16:55:24 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
-2026-08-05 16:55:24 | INFO     | app.services.vector_service | Collection 'documents' already exists.
-2026-08-05 16:55:24 | INFO     | app.lifespan | Application ready.
-2026-08-05 16:55:45 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:55:45 | INFO     | app.services.pdf_service | Starting PDF extraction.
-2026-08-05 16:55:45 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
-2026-08-05 16:55:45 | INFO     | app.services.document_service | Extracted text from 6 pages.
-2026-08-05 16:55:45 | INFO     | app.services.text_cleaner | Cleaning extracted text.
-2026-08-05 16:55:45 | INFO     | app.services.text_cleaner | Text cleaning completed.
-2026-08-05 16:55:45 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
-2026-08-05 16:55:45 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
-2026-08-05 16:55:45 | INFO     | app.services.document_service | Generated 12 chunks.
-2026-08-05 16:55:46 | INFO     | app.services.embedding_service | Generated 12 embeddings.
-2026-08-05 16:55:46 | INFO     | app.services.vector_service | Uploading 12 vectors for 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
-2026-08-05 16:55:46 | INFO     | app.services.vector_service | Successfully stored 12 vectors.
-2026-08-05 16:55:46 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
-2026-08-05 16:55:46 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-08 21:26:54 | INFO     | app.lifespan | Application starting.
+2026-08-08 21:26:54 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-08 21:26:55 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-08 21:27:02 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-08 21:27:55 | INFO     | app.lifespan | Application starting.
+2026-08-08 21:27:55 | INFO     | app.services.embedding_service | Loading embedding model 'BAAI/bge-small-en-v1.5'.
+2026-08-08 21:27:56 | WARNING  | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-08 21:28:03 | INFO     | app.services.embedding_service | Embedding model loaded successfully.
+2026-08-08 21:28:04 | INFO     | app.services.vector_service | Connected to Qdrant at localhost:6333.
+2026-08-08 21:28:04 | INFO     | app.services.vector_service | Collection 'documents' already exists.
+2026-08-08 21:28:04 | INFO     | app.lifespan | Application ready.
+2026-08-08 21:29:51 | INFO     | app.services.document_service | Started processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-08 21:29:51 | INFO     | app.services.pdf_service | Starting PDF extraction.
+2026-08-08 21:29:51 | INFO     | app.services.pdf_service | Successfully extracted text from 6 pages.
+2026-08-08 21:29:51 | INFO     | app.services.document_service | Extracted text from 6 pages.
+2026-08-08 21:29:51 | INFO     | app.services.text_cleaner | Cleaning extracted text.
+2026-08-08 21:29:51 | INFO     | app.services.text_cleaner | Text cleaning completed.
+2026-08-08 21:29:51 | INFO     | app.services.chunk_service | Starting text chunking (chunk_size=500, overlap=100).
+2026-08-08 21:29:51 | INFO     | app.services.chunk_service | Chunking completed successfully. Generated 12 chunks.
+2026-08-08 21:29:51 | INFO     | app.services.document_service | Generated 12 chunks.
+2026-08-08 21:29:52 | INFO     | app.services.embedding_service | Generated 12 embeddings.
+2026-08-08 21:29:52 | INFO     | app.services.vector_service | Uploading 12 vectors for 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-08 21:29:52 | INFO     | app.services.vector_service | Successfully stored 12 vectors.
+2026-08-08 21:29:52 | INFO     | app.services.document_service | Stored document 'Clean_LLD_and_SOLID_Study_Notes.pdf' in Qdrant.
+2026-08-08 21:29:52 | INFO     | app.services.document_service | Completed processing document 'Clean_LLD_and_SOLID_Study_Notes.pdf'.
+2026-08-08 21:31:33 | INFO     | app.services.search_service | Processing search query: 'Explain SOLID Principles'.
+2026-08-08 21:31:33 | INFO     | app.services.embedding_service | Generated 1 embeddings.
+2026-08-08 21:31:33 | INFO     | app.services.search_service | Generated query embedding.
+2026-08-08 21:31:33 | INFO     | app.services.vector_service | Searching collection 'documents' (top_k=3).
+2026-08-08 21:31:34 | INFO     | app.services.vector_service | Retrieved 3/3 matching chunks.
+2026-08-08 21:31:34 | INFO     | app.services.search_service | Filtered 3/3 results (threshold=0.25).
+2026-08-08 21:31:34 | INFO     | app.services.search_service | Semantic search completed in 218.41 ms. Returned 3 results.
